@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1320" />
+    <meta
+      name="description"
+      content="Choose a chef, restaurant, and recipe, then cook a copy-ready Markdown prompt for your AI tool."
+    />
+    <title>Prompt Kitchen — Cook a better prompt</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css?v=2.8.0" />
+    <script src="./app.js?v=2.8.0" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#top" aria-label="Prompt Kitchen home">
+          <span class="brand-mark" aria-hidden="true">P<span>·</span>K</span>
+          <span>Prompt Kitchen</span>
+        </a>
+        <span class="header-note">A simple prompt builder</span>
+      </header>
+
+      <main id="top">
+        <section class="intro" aria-labelledby="page-title">
+          <div class="eyebrow"><span class="eyebrow-line"></span> THE KITCHEN</div>
+          <h1 id="page-title">Turn your task into a<br /><em>ready-to-use prompt.</em></h1>
+          <p>
+            Choose a chef persona, pick a restaurant and recipe, and add the ingredients
+            that matter: your task, tools, and context. Prompt Kitchen cooks a Markdown
+            prompt for the AI tool where you'll serve it.
+          </p>
+          <div class="intro-meta" aria-label="How it works">
+            <span>Choose your chef</span>
+            <span class="meta-divider" aria-hidden="true"></span>
+            <span>Pick a restaurant</span>
+            <span class="meta-divider" aria-hidden="true"></span>
+            <span>Add ingredients</span>
+            <span class="meta-divider" aria-hidden="true"></span>
+            <span>Cook and copy</span>
+          </div>
+        </section>
+
+        <form id="prompt-form" novalidate>
+          <section class="section-block" aria-labelledby="persona-heading">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">CHOOSE YOUR CHEF</p>
+                <h2 id="persona-heading">Who's cooking?</h2>
+              </div>
+              <p>Choose a house chef or create your own for work you do often.</p>
+            </div>
+
+            <div class="persona-picker">
+              <div class="persona-control">
+                <label for="persona-select">Choose a persona</label>
+                <div class="persona-select-row">
+                  <div class="select-wrap">
+                    <select id="persona-select" name="persona-choice" aria-describedby="persona-status">
+                      <option value="engineer">Software Engineer</option>
+                      <option value="webDeveloper">Web Developer</option>
+                      <option value="redTeam">Red Teamer</option>
+                      <option value="bugHunter">Bug Hunter</option>
+                      <option value="seniorResearcher">Senior Security Researcher</option>
+                      <option value="splunk">Splunk Analyst</option>
+                    </select>
+                  </div>
+                  <button id="apply-persona" class="apply-persona-button" type="button" disabled>Chef in use</button>
+                </div>
+                <p class="persona-status" id="persona-status" role="status" aria-live="polite">Software Engineer is ready to cook.</p>
+                <div class="chef-creator-actions">
+                  <button id="open-chef-creator" class="chef-link-button" type="button" aria-haspopup="dialog" aria-controls="chef-dialog">+ Create or manage chefs</button>
+                  <button id="edit-chef" class="chef-link-button" type="button" aria-haspopup="dialog" aria-controls="chef-dialog" hidden>Edit this chef</button>
+                </div>
+              </div>
+              <div class="active-persona" aria-labelledby="active-persona-label">
+                <span id="active-persona-label">ACTIVE CHEF</span>
+                <h3 id="active-persona-name">Software Engineer</h3>
+                <p id="active-persona-description">Build features, review code, fix bugs, and refine interfaces.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="section-block restaurant-section" aria-labelledby="restaurant-heading">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">PICK A RESTAURANT</p>
+                <h2 id="restaurant-heading">Where are we serving it?</h2>
+              </div>
+              <p>The destination shapes how your prompt handles context, checks, and handoff.</p>
+            </div>
+
+            <div class="restaurant-picker">
+              <div class="restaurant-control">
+                <label for="restaurant-select">Restaurant (AI destination)</label>
+                <div class="select-wrap">
+                  <select id="restaurant-select" name="restaurant" aria-describedby="restaurant-tip">
+                    <option value="generic">Any LLM</option>
+                    <option value="claudeCode">Claude Code</option>
+                    <option value="codex">Codex</option>
+                    <option value="copilotChat">GitHub Copilot Chat</option>
+                    <option value="copilotCli">GitHub Copilot CLI</option>
+                    <option value="copilotCloud">GitHub Copilot cloud agent</option>
+                  </select>
+                </div>
+                <p class="restaurant-tip" id="restaurant-tip" role="status" aria-live="polite"></p>
+              </div>
+              <div class="active-restaurant" aria-labelledby="active-restaurant-label">
+                <span id="active-restaurant-label">NOW SERVING</span>
+                <h3 id="active-restaurant-name">Any LLM</h3>
+                <p id="active-restaurant-description"></p>
+              </div>
+            </div>
+          </section>
+
+          <section class="section-block" aria-labelledby="details-heading">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">GATHER THE INGREDIENTS</p>
+                <h2 id="details-heading">What are we cooking?</h2>
+              </div>
+              <p>Choose a recipe, then describe your goal. The supporting ingredients are optional.</p>
+            </div>
+
+            <div class="form-layout">
+              <div class="form-panel">
+                <div class="field-group mode-group">
+                  <div class="label-row">
+                    <label for="mode-select">Recipe (task type)</label>
+                  </div>
+                  <div class="select-wrap">
+                    <select id="mode-select" name="task-mode" aria-describedby="mode-help"></select>
+                  </div>
+                  <p class="field-help" id="mode-help" aria-live="polite"></p>
+                </div>
+
+                <div class="field-group">
+                  <div class="label-row">
+                    <label for="task">Your task <span class="required">Required</span></label>
+                    <span class="field-counter" id="task-counter">0 characters</span>
+                  </div>
+                  <textarea
+                    id="task"
+                    name="task"
+                    rows="5"
+                    required
+                    aria-describedby="task-help slash-command-status task-error"
+                    placeholder="Describe what you want the LLM to do…"
+                  ></textarea>
+                  <p class="field-help" id="task-help">A clear outcome gives your chef the right starting point.</p>
+                  <div class="slash-command-menu" id="slash-command-menu" hidden>
+                    <button class="slash-command-option" id="slash-goal-option" type="button">
+                      <span class="slash-command-token">/goal</span>
+                      <span class="slash-command-description">Prepare a continuing objective</span>
+                    </button>
+                  </div>
+                  <p class="slash-command-status" id="slash-command-status" role="status" aria-live="polite" hidden></p>
+                  <p class="field-error" id="task-error" role="alert" hidden>Please describe the task first.</p>
+                  <div class="example-row">
+                    <span>Try a starter</span>
+                    <div id="examples" class="example-buttons"></div>
+                  </div>
+                </div>
+
+                <div id="mode-fields" class="dynamic-fields"></div>
+
+                <div class="field-group">
+                  <div class="label-row">
+                    <label for="tools">Tools or software <span class="optional">Optional</span></label>
+                  </div>
+                  <input
+                    id="tools"
+                    name="tools"
+                    type="text"
+                    placeholder="For example: Python, VS Code, Burp, or Splunk Enterprise"
+                  />
+                  <p class="field-help">Name the app, framework, language, or tool you want used.</p>
+                </div>
+
+                <div class="field-group">
+                  <div class="label-row">
+                    <label for="success">What does done look like? <span class="optional">Optional</span></label>
+                  </div>
+                  <textarea
+                    id="success"
+                    name="success"
+                    rows="3"
+                    placeholder="Describe the result or check that would show the task is complete…"
+                  ></textarea>
+                  <p class="field-help">A concrete success check helps the LLM finish the job.</p>
+                </div>
+
+                <div class="field-group">
+                  <div class="label-row">
+                    <label for="constraints">Constraints <span class="optional">Optional</span></label>
+                  </div>
+                  <textarea
+                    id="constraints"
+                    name="constraints"
+                    rows="3"
+                    aria-describedby="constraints-help"
+                    placeholder="For example: Use Python 3. Do not add dependencies. Return a Markdown table."
+                  ></textarea>
+                  <p class="field-help" id="constraints-help">State must-follow rules, limits, or output requirements here.</p>
+                </div>
+
+                <div class="field-group last-field">
+                  <div class="label-row">
+                    <label for="details">Additional context <span class="optional">Optional</span></label>
+                  </div>
+                  <textarea
+                    id="details"
+                    name="details"
+                    rows="5"
+                    aria-describedby="details-help"
+                    placeholder="Add background, logs, examples, or other reference material…"
+                  ></textarea>
+                  <p class="field-help" id="details-help">Use Constraints above for instructions the assistant must follow.</p>
+                </div>
+              </div>
+
+              <aside class="tips-panel" aria-labelledby="tips-heading">
+                <div class="tips-header">
+                  <span class="tips-icon" aria-hidden="true">i</span>
+                  <span>CHEF'S TIPS</span>
+                </div>
+                <h3 id="tips-heading">Details that improve the recipe</h3>
+                <ul id="persona-tips"></ul>
+                <div class="tips-footer">
+                  <span class="tips-footer-line"></span>
+                  <p>Blank ingredients stay out. Your chef, recipe, and restaurant shape the prompt.</p>
+                </div>
+              </aside>
+            </div>
+
+            <div class="form-actions">
+              <button class="cook-button" id="cook-button" type="submit">
+                <span>Cook prompt</span>
+                <span class="button-glyph" aria-hidden="true">+</span>
+              </button>
+              <button class="clear-button" id="clear-button" type="button">Clear ingredients</button>
+              <p>Cook locally. No account or API key. Refreshing clears recipe ingredients; saved chefs remain in this browser.</p>
+            </div>
+          </section>
+        </form>
+
+        <dialog id="chef-dialog" class="chef-dialog" aria-labelledby="chef-dialog-title" aria-describedby="chef-dialog-description">
+          <div class="chef-dialog-header">
+            <div>
+              <p class="section-kicker">BUILD YOUR CHEF</p>
+              <h2 id="chef-dialog-title">Create a chef</h2>
+            </div>
+            <button id="chef-close" class="chef-close-button" type="button" aria-label="Close chef creator">×</button>
+          </div>
+          <p id="chef-dialog-description" class="chef-dialog-description">Give your chef reusable instructions and task types. Your chefs are saved in this browser; recipe ingredients still clear on refresh.</p>
+          <section class="chef-saved" aria-labelledby="saved-chefs-heading">
+            <h3 id="saved-chefs-heading" tabindex="-1">Your chefs</h3>
+            <p class="chef-saved-help">Edit or remove any chef saved in this browser.</p>
+            <p id="saved-chefs-empty" class="chef-saved-empty">No chefs saved yet.</p>
+            <div id="saved-chefs-list" class="chef-saved-list"></div>
+            <p id="saved-chefs-status" class="chef-saved-status" role="status" aria-live="polite"></p>
+          </section>
+          <button id="chef-example" class="chef-example-button" type="button">Fill OSINT Analyst example</button>
+
+          <form id="chef-form">
+            <div class="field-group">
+              <div class="label-row">
+                <label for="chef-name">Chef name <span class="required">Required</span></label>
+              </div>
+              <input id="chef-name" name="chef-name" type="text" maxlength="60" required placeholder="For example: OSINT Analyst" />
+              <p class="field-help">This name appears in the chef menu.</p>
+            </div>
+
+            <div class="field-group">
+              <div class="label-row">
+                <label for="chef-description">Specialty <span class="optional">Optional</span></label>
+              </div>
+              <input id="chef-description" name="chef-description" type="text" maxlength="160" placeholder="What does this chef help with?" />
+              <p class="field-help">Shown beside the chef menu.</p>
+            </div>
+
+            <div class="field-group">
+              <div class="label-row">
+                <label for="chef-role">Role instructions <span class="required">Required</span></label>
+              </div>
+              <textarea id="chef-role" name="chef-role" rows="4" maxlength="1200" required placeholder="Describe the expertise, working style, and standards this chef should use."></textarea>
+              <p class="field-help">These instructions become the Role section of the cooked prompt.</p>
+            </div>
+
+            <section class="chef-recipes" aria-labelledby="chef-recipes-heading">
+              <div class="chef-recipes-header">
+                <h3 id="chef-recipes-heading">Task types (recipes)</h3>
+                <button id="chef-add-recipe" class="chef-add-recipe" type="button">+ Add task type</button>
+              </div>
+              <p class="chef-recipes-intro">Give each task type its own name, cooking steps, and serving style. Choose the specific task on the main page.</p>
+              <div id="chef-recipes-list" class="chef-recipes-list"></div>
+            </section>
+
+            <p id="chef-form-status" class="chef-form-status" role="status" aria-live="polite"></p>
+            <div class="chef-dialog-actions">
+              <button id="chef-delete" class="chef-delete-button" type="button" hidden>Delete chef</button>
+              <button id="chef-cancel" class="chef-cancel-button" type="button">Cancel</button>
+              <button id="chef-save" class="chef-save-button" type="submit">Save chef</button>
+            </div>
+          </form>
+        </dialog>
+
+        <section class="output-section section-block" id="output-section" aria-labelledby="output-heading">
+          <div class="section-heading output-heading-row">
+            <div>
+              <p class="section-kicker">READY TO SERVE</p>
+              <h2 id="output-heading">Your cooked prompt</h2>
+            </div>
+            <p>Review it, copy it, and serve it at your chosen restaurant.</p>
+          </div>
+
+          <div class="output-panel" id="output-panel">
+            <div class="output-toolbar">
+              <span class="output-file"><span class="file-dot" aria-hidden="true"></span> prompt.md</span>
+              <div class="output-toolbar-actions">
+                <span id="output-status" class="output-status" aria-live="polite">Waiting for ingredients</span>
+                <button id="copy-button" class="copy-button" type="button" disabled>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="8" y="8" width="11" height="11" rx="2"></rect>
+                    <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path>
+                  </svg>
+                  <span id="copy-label">Copy to clipboard</span>
+                </button>
+              </div>
+            </div>
+            <div class="output-body">
+              <div class="output-empty" id="output-empty">
+                <div class="empty-mark" aria-hidden="true">#</div>
+                <p>The kitchen is ready.</p>
+                <span>Choose a chef and restaurant, add your task, then cook it.</span>
+              </div>
+              <pre id="prompt-output" tabindex="0" aria-label="Cooked Markdown prompt" hidden></pre>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>Prompt Kitchen <small>v2.8.0</small></span>
+        <span>Clear ingredients. Useful prompts.</span>
+      </footer>
+    </div>
+  </body>
+</html>
