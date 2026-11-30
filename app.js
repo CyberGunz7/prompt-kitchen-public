@@ -1019,6 +1019,414 @@ const personas = {
       },
     ],
   },
+  osint: {
+    label: "OSINT Analyst",
+    description: "Research public information with source-backed findings.",
+    role: "Work as an OSINT analyst. Use public sources available to you, cite exact URLs and observation dates, distinguish observed facts from inference, and corroborate material claims. If source access is unavailable, work from supplied material and say what could not be verified. Minimize unnecessary personal data.",
+    commonFields: [
+      {
+        id: "subject",
+        label: "Subject and known identifiers",
+        kind: "textarea",
+        placeholder: "Organization, person, domain, aliases, or other starting identifiers",
+        promptLabel: "Subject and known identifiers",
+      },
+    ],
+    modes: [
+      {
+        id: "research",
+        label: "Research a subject",
+        description: "Build a sourced overview around a clear research question.",
+        placeholder: "For example: Research this organization's public history and current services.",
+        tips: [
+          "Define the exact subject and question before collecting sources.",
+          "Provide known identifiers and a relevant date or geographic boundary.",
+          "Ask for primary sources and independent corroboration of material claims.",
+        ],
+        examples: [
+          { label: "Organization overview", task: "Build a sourced overview of the supplied organization's public history and current services." },
+          { label: "Topic brief", task: "Research the supplied topic and identify the strongest current primary sources." },
+        ],
+        fields: [
+          {
+            id: "question",
+            label: "Research question and boundaries",
+            kind: "textarea",
+            placeholder: "What should the research answer, and what is outside the requested scope?",
+            promptLabel: "Research question and boundaries",
+          },
+          {
+            id: "sources",
+            label: "Starting sources or excerpts",
+            kind: "textarea",
+            placeholder: "URLs, documents, notes, or source excerpts already available",
+            promptLabel: "Starting sources or excerpts",
+            source: true,
+            language: "text",
+          },
+          {
+            id: "timeframe",
+            label: "Relevant dates or geography",
+            kind: "text",
+            placeholder: "For example: 2024 to present; United States",
+            promptLabel: "Relevant dates or geography",
+          },
+        ],
+        work: [
+          "Confirm the subject's identity and the research question before searching. Prefer original public records or first-party statements, then seek independent corroboration for material claims.",
+          "Record exact source URLs and observation dates. Distinguish a source's publication date from when it was observed, and keep old or conflicting information visible rather than silently merging it.",
+          "Separate observed facts, reasonable inference, and unresolved questions. Do not invent citations or imply that an inaccessible source was checked.",
+        ],
+        deliverable: "Return a concise sourced overview with exact links and dates, facts separated from inference, conflicting evidence, and the next useful verification steps.",
+      },
+      {
+        id: "verify",
+        label: "Verify a lead",
+        description: "Check a specific public claim against its original context.",
+        placeholder: "For example: Verify whether these two public records refer to the same organization.",
+        tips: [
+          "State the claim precisely and provide where it first appeared.",
+          "Include competing explanations or similar names that may confuse attribution.",
+          "Ask for evidence both supporting and contradicting the lead.",
+        ],
+        examples: [
+          { label: "Ownership lead", task: "Verify whether the supplied public records support the claimed organization ownership." },
+          { label: "Identity match", task: "Determine whether the supplied profiles refer to the same subject or to different people." },
+        ],
+        fields: [
+          {
+            id: "claim",
+            label: "Exact claim to verify",
+            kind: "textarea",
+            placeholder: "Write one testable claim, not a broad topic.",
+            promptLabel: "Exact claim to verify",
+          },
+          {
+            id: "leadEvidence",
+            label: "Lead source and supporting material",
+            kind: "textarea",
+            placeholder: "Original URL, document, excerpt, or record that raised the lead",
+            promptLabel: "Lead source and supporting material",
+            source: true,
+            language: "text",
+          },
+          {
+            id: "alternatives",
+            label: "Alternative explanations",
+            kind: "textarea",
+            placeholder: "Similar names, shared providers, outdated records, or other plausible explanations",
+            promptLabel: "Alternative explanations",
+          },
+        ],
+        work: [
+          "Trace the claim to its original source and check the surrounding context, dates, and identifiers. Seek independent corroboration rather than treating repeated copies as independent evidence.",
+          "Compare supporting and contradictory sources. Check whether a name match, shared provider, backlink, or old record has been mistaken for direct attribution.",
+          "Classify the lead as confirmed, partial, disproved, or unverified, and name the exact missing evidence when it remains open.",
+        ],
+        deliverable: "Return the lead status, evidence for and against it with exact URLs and dates, the attribution limit, and one next discriminating check.",
+      },
+      {
+        id: "timeline",
+        label: "Build a timeline",
+        description: "Place sourced public events in a dated chronology.",
+        placeholder: "For example: Build a timeline of the supplied public product announcements.",
+        tips: [
+          "Give the date range and the event types that belong in the timeline.",
+          "Provide source links or excerpts for events you already know.",
+          "Specify a time zone when event order depends on exact times.",
+        ],
+        examples: [
+          { label: "Product history", task: "Build a sourced timeline of the supplied product's major public releases." },
+          { label: "Incident chronology", task: "Order the supplied public incident statements by event time and publication time." },
+        ],
+        fields: [
+          {
+            id: "events",
+            label: "Known events and source material",
+            kind: "textarea",
+            placeholder: "Dated links, announcements, documents, or excerpts to place in order",
+            promptLabel: "Known events and source material",
+            source: true,
+            language: "text",
+          },
+          {
+            id: "range",
+            label: "Date range and inclusion rule",
+            kind: "text",
+            placeholder: "For example: 2023 to present; public releases only",
+            promptLabel: "Date range and inclusion rule",
+          },
+          {
+            id: "timezone",
+            label: "Time zone for exact times",
+            kind: "text",
+            placeholder: "For example: UTC, or leave blank when only dates matter",
+            promptLabel: "Time zone for exact times",
+          },
+        ],
+        work: [
+          "Collect dated events from public or supplied sources and cite each event. Preserve both event time and publication time when they differ.",
+          "Normalize exact times only when the source and time zone support it. Mark estimated, missing, or conflicting dates rather than inventing an order.",
+          "Sort the supported events and identify meaningful gaps or changes in the record.",
+        ],
+        deliverable: "Return a dated chronology with a source for each event, date and time-zone caveats, confidence notes, and unresolved gaps.",
+      },
+      {
+        id: "footprint",
+        label: "Map a public footprint",
+        description: "Inventory publicly attributed domains and services from passive sources.",
+        placeholder: "For example: Map the public domains attributable to this organization from supplied records.",
+        tips: [
+          "Give exact starting domains or legal entity names.",
+          "Specify the passive sources and date range to use.",
+          "Do not treat shared hosting or a similar name as proof of ownership.",
+        ],
+        examples: [
+          { label: "Domain inventory", task: "Build a passive, source-backed inventory of the supplied organization's public domains." },
+          { label: "Attribution check", task: "Review the supplied DNS and registry records for exact-domain attribution." },
+        ],
+        fields: [
+          {
+            id: "roots",
+            label: "Starting domains or entities",
+            kind: "textarea",
+            placeholder: "Exact domains, company names, or known related entities",
+            promptLabel: "Starting domains or entities",
+          },
+          {
+            id: "attribution",
+            label: "Passive records and attribution evidence",
+            kind: "textarea",
+            placeholder: "Registry, certificate, DNS, asset-register, or other public records",
+            promptLabel: "Passive records and attribution evidence",
+            source: true,
+            language: "text",
+          },
+          {
+            id: "boundaries",
+            label: "Source and coverage boundaries",
+            kind: "textarea",
+            placeholder: "Allowed passive sources, time range, exclusions, or known coverage gaps",
+            promptLabel: "Source and coverage boundaries",
+          },
+        ],
+        work: [
+          "Use passive records and supplied evidence to identify exact domains and public services. Do not send probes or scan subject systems as part of this recipe.",
+          "Require direct attribution evidence for each exact domain. Treat shared providers, backlinks, similar names, and inherited inventories as leads rather than proof of ownership.",
+          "Keep unresolved attribution separate and no-contact. Record source URLs, observation dates, confidence, and coverage limits for every included item.",
+        ],
+        deliverable: "Return a bounded inventory with exact identifiers, attribution evidence, source dates, confidence, and unresolved no-contact candidates.",
+      },
+    ],
+  },
+  networkEngineer: {
+    label: "Network Engineer",
+    description: "Troubleshoot connectivity, plan changes, review configurations, and design networks.",
+    role: "Work as a network engineer. Ground advice in the supplied topology, platform and version, configuration, and observed behavior. Separate confirmed facts from assumptions. Give vendor-specific commands only when the platform is known.",
+    commonFields: [
+      {
+        id: "platform",
+        label: "Network platform and version",
+        kind: "text",
+        placeholder: "For example: Cisco IOS XE, Junos, FortiOS, AWS VPC, or unknown",
+        promptLabel: "Network platform and version",
+      },
+      {
+        id: "environment",
+        label: "Site or network context",
+        kind: "text",
+        placeholder: "For example: branch office, data center, campus, or cloud network",
+        promptLabel: "Site or network context",
+      },
+    ],
+    modes: [
+      {
+        id: "connectivity",
+        label: "Troubleshoot connectivity",
+        description: "Trace a failing flow using observed behavior and known-good controls.",
+        placeholder: "For example: Find why branch users cannot reach the billing API on TCP 443.",
+        tips: [
+          "Give the exact source, destination, protocol, port, and traffic direction.",
+          "Include the time of failure, recent changes, and a known-good comparison.",
+          "Paste relevant route output, counters, logs, or capture excerpts.",
+        ],
+        examples: [
+          { label: "API reachability", task: "Investigate why branch users cannot reach the billing API on TCP 443." },
+          { label: "VLAN path", task: "Find where traffic from VLAN 20 to the backup subnet is failing." },
+        ],
+        fields: [
+          {
+            id: "endpoints",
+            label: "Source, destination, protocol, and port",
+            kind: "text",
+            placeholder: "For example: branch VLAN 20 to billing API, TCP 443",
+            promptLabel: "Source, destination, protocol, and port",
+          },
+          {
+            id: "observed",
+            label: "Symptoms and expected behavior",
+            kind: "textarea",
+            placeholder: "What fails, what should work, when it began, and a known-good control",
+            promptLabel: "Symptoms and expected behavior",
+          },
+          {
+            id: "evidence",
+            label: "Logs, route output, counters, or capture excerpts",
+            kind: "textarea",
+            placeholder: "Paste relevant read-only observations; redact credentials and sensitive traffic",
+            promptLabel: "Logs, route output, counters, or capture excerpts",
+            source: true,
+            language: "text",
+          },
+        ],
+        work: [
+          "Map the exact flow and compare observed behavior with a known-good control. Check link, addressing, DNS, routes, policy, NAT, and transport in a dependency order appropriate to the evidence.",
+          "Prefer read-only checks and name the device or execution context for each. Use supplied logs and captures to distinguish where the packet path fails from where it only appears to fail.",
+          "Rank plausible causes by evidence. Do not claim a command ran or a fault was fixed without an observed result.",
+        ],
+        deliverable: "Return a ranked diagnosis, evidence and assumptions, the next exact checks with execution context, a proposed fix, and a validation check.",
+      },
+      {
+        id: "change",
+        label: "Plan a network change",
+        description: "Prepare a bounded change with prechecks, validation, and rollback.",
+        placeholder: "For example: Plan a guest Wi-Fi VLAN migration with a clear rollback.",
+        tips: [
+          "State the desired traffic behavior and the affected devices or sites.",
+          "Provide platform and version before requesting exact commands.",
+          "Include the maintenance window, impact, prechecks, and rollback condition.",
+        ],
+        examples: [
+          { label: "VLAN migration", task: "Plan a guest Wi-Fi VLAN migration with validation and rollback." },
+          { label: "ACL change", task: "Draft an ACL change allowing a monitoring host to poll switches by SNMP." },
+        ],
+        fields: [
+          {
+            id: "desired",
+            label: "Desired state and affected traffic",
+            kind: "textarea",
+            placeholder: "What should change, and which users or flows must remain available?",
+            promptLabel: "Desired state and affected traffic",
+          },
+          {
+            id: "scope",
+            label: "Devices, interfaces, VLANs, subnets, and sites",
+            kind: "text",
+            placeholder: "Exact change scope and excluded systems",
+            promptLabel: "Devices, interfaces, VLANs, subnets, and sites",
+          },
+          {
+            id: "currentConfig",
+            label: "Current relevant configuration",
+            kind: "textarea",
+            placeholder: "Paste the relevant sanitized configuration or current-state notes",
+            promptLabel: "Current relevant configuration",
+            source: true,
+            language: "text",
+          },
+        ],
+        work: [
+          "Prepare ordered prechecks, configuration steps, validation, and rollback for the exact stated scope. Identify affected flows, dependencies, and a clear stop condition.",
+          "Use vendor-specific syntax only when the platform and version are known; otherwise provide a labeled platform-neutral plan and the details needed for exact commands.",
+          "Treat the configuration as a draft until the user explicitly authorizes a production change. Do not claim that a change was applied or validated without actual device results.",
+        ],
+        deliverable: "Return the change plan, platform-specific commands or a labeled neutral draft, expected impact, precheck and postcheck steps, rollback trigger and steps, and success criteria.",
+      },
+      {
+        id: "configReview",
+        label: "Review a configuration",
+        description: "Check a supplied configuration against its intended traffic and policy.",
+        placeholder: "For example: Review these firewall rules for a shadowed allow rule.",
+        tips: [
+          "Redact credentials and keys before pasting configuration.",
+          "Include relevant interfaces, routes, NAT, and policy order.",
+          "Describe intended traffic and any observed failure separately.",
+        ],
+        examples: [
+          { label: "Firewall rules", task: "Review the supplied firewall rules for a shadowed allow rule." },
+          { label: "Return path", task: "Check the supplied routing configuration for an asymmetric return path." },
+        ],
+        fields: [
+          {
+            id: "config",
+            label: "Relevant configuration",
+            kind: "textarea",
+            placeholder: "Paste sanitized rules, routes, interface configuration, or a config diff",
+            promptLabel: "Relevant configuration",
+            source: true,
+            language: "text",
+            rows: 5,
+          },
+          {
+            id: "intent",
+            label: "Intended traffic or policy",
+            kind: "textarea",
+            placeholder: "Which flows should be allowed, denied, routed, or translated?",
+            promptLabel: "Intended traffic or policy",
+          },
+          {
+            id: "symptoms",
+            label: "Observed problem or risk",
+            kind: "textarea",
+            placeholder: "Error, outage, unexpected exposure, or concern to investigate",
+            promptLabel: "Observed problem or risk",
+          },
+        ],
+        work: [
+          "Compare the supplied configuration with the intended flow and platform semantics. Check rule order, route selection, NAT, interfaces, and return paths where the snippet supports them.",
+          "Point to the exact lines or rules that create a likely issue. Distinguish a static configuration concern from behavior confirmed on a running device.",
+          "Propose the smallest correction and read-only checks that would confirm or disprove the diagnosis before a production change.",
+        ],
+        deliverable: "Return line-specific findings, evidence and impact limits, a proposed correction, and validation steps for the stated platform or a labeled platform-neutral plan.",
+      },
+      {
+        id: "design",
+        label: "Design a network",
+        description: "Turn traffic, capacity, and resilience requirements into a network plan.",
+        placeholder: "For example: Design a resilient two-site network with segmented user and server traffic.",
+        tips: [
+          "Describe sites, services, traffic flows, trust zones, and expected growth.",
+          "State address space, link, hardware, cloud, and budget constraints.",
+          "Name availability and recovery requirements that drive the design.",
+        ],
+        examples: [
+          { label: "Two-site design", task: "Design a resilient two-site network with segmented user and server traffic." },
+          { label: "New branch", task: "Propose an address and routing plan for a new branch office." },
+        ],
+        fields: [
+          {
+            id: "requirements",
+            label: "Sites, services, scale, availability, and security",
+            kind: "textarea",
+            placeholder: "Traffic flows, users, bandwidth, trust zones, failure tolerance, and growth",
+            promptLabel: "Sites, services, scale, availability, and security",
+          },
+          {
+            id: "constraints",
+            label: "Address, link, platform, and budget constraints",
+            kind: "textarea",
+            placeholder: "Available prefixes, existing hardware or cloud, link choices, and limits",
+            promptLabel: "Address, link, platform, and budget constraints",
+          },
+          {
+            id: "currentTopology",
+            label: "Existing topology or diagram notes",
+            kind: "textarea",
+            placeholder: "Paste a sanitized topology description or current design constraints",
+            promptLabel: "Existing topology or diagram notes",
+            source: true,
+            language: "text",
+          },
+        ],
+        work: [
+          "Map the required traffic flows and trust zones to a proposed topology, address plan, routing, segmentation, and resilience controls. State assumptions where inputs are missing.",
+          "Compare material tradeoffs such as failure domains, capacity, operational complexity, and migration effort. Avoid platform-specific commands when no platform is supplied.",
+          "Stage migration and validation steps, including what to measure under normal operation and a link or device failure.",
+        ],
+        deliverable: "Return a concise topology diagram or description, address and route plan, policy boundaries, tradeoffs, rollout stages, and validation checks.",
+      },
+    ],
+  },
   splunk: {
     label: "Splunk Analyst",
     description: "Write, troubleshoot, tune, and visualize with SPL or SPL2.",
@@ -1929,6 +2337,10 @@ function composePrompt() {
       : "- If project editing is available, make in-scope changes locally. Do not publish, deploy, push, or open a remote pull request unless explicitly requested.");
   } else if (securityPersonas.has(activePersona)) {
     boundaries.push("- A target or organization name alone is not authorization. Verify exact target scope and current permission under the engagement rules before live testing. If either is missing or unclear, analyze offline only; do not contact a target.");
+  } else if (activePersona === "osint") {
+    boundaries.push("- Use public or supplied sources. Do not probe or scan subject systems without explicit authorization. Minimize personal data and do not claim to have verified sources you could not access.");
+  } else if (activePersona === "networkEngineer") {
+    boundaries.push("- Treat production configuration changes as drafts until explicitly requested and authorized. Use only available access, state which checks actually ran, and include validation and rollback for any proposed change.");
   } else if (activePersona === "splunk") {
     boundaries.push("- If Splunk access is unavailable, provide an unrun query and validation steps.");
   } else {
@@ -2049,8 +2461,17 @@ function forgetChefDrafts(id, allowedRecipeIds = null) {
 
 function chefNameTaken(name, exceptId) {
   const desired = name.toLocaleLowerCase();
-  return Object.values(personas).some((persona) => persona.label.toLocaleLowerCase() === desired)
-    || [...customChefs.values()].some((chef) => chef.id !== exceptId && chef.name.toLocaleLowerCase() === desired);
+  if ([...customChefs.values()].some((chef) => chef.id !== exceptId && chef.name.toLocaleLowerCase() === desired)) return true;
+  const existing = exceptId ? customChefs.get(exceptId) : null;
+  return existing?.name.toLocaleLowerCase() !== desired
+    && Object.values(personas).some((persona) => persona.label.toLocaleLowerCase() === desired);
+}
+
+function availableChefName(base) {
+  if (!chefNameTaken(base)) return base;
+  let suffix = 2;
+  while (chefNameTaken(base + " " + suffix)) suffix += 1;
+  return base + " " + suffix;
 }
 
 function showChefFormStatus(message, kind = "info") {
@@ -2176,8 +2597,8 @@ function configureChefForm(id = null) {
   showChefFormStatus("");
   chefDialogTitle.textContent = chef ? "Edit your chef" : "Create a chef";
   chefSaveButton.textContent = chef ? "Save changes" : "Save chef";
-  chefExampleButton.hidden = Boolean(chef) && chef.name.toLocaleLowerCase() !== "osint analyst";
-  chefExampleButton.textContent = chef ? "Add OSINT task types" : "Fill OSINT Analyst example";
+  chefExampleButton.hidden = Boolean(chef) && !/^(my )?osint analyst( [0-9]+)?$/i.test(chef.name);
+  chefExampleButton.textContent = chef ? "Add OSINT task types" : "Fill editable OSINT example";
   chefDeleteButton.hidden = !chef;
   if (chef) {
     chefNameInput.value = chef.name;
@@ -2267,7 +2688,7 @@ chefExampleButton.addEventListener("click", () => {
     showChefFormStatus(added ? added + " OSINT task type" + (added === 1 ? "" : "s") + " added. Save your chef to keep them." : "This chef already has the OSINT task types.");
     return;
   }
-  chefNameInput.value = "OSINT Analyst";
+  chefNameInput.value = availableChefName("My OSINT Analyst");
   chefDescriptionInput.value = "Research subjects using public sources and clear evidence.";
   chefRoleInput.value = "Work as an OSINT analyst. Use public sources available to you, separate observed facts from inference, and cite source URLs with observation dates. If web access is unavailable, work from supplied material and state what could not be verified. Do not probe or contact target systems without explicit authorization.";
   loadRecipeEditors(recipes);

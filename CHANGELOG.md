@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.9.0
+
+- Added built-in OSINT Analyst recipes for subject research, lead verification, timelines, and passive public-footprint mapping.
+- Added built-in Network Engineer recipes for connectivity troubleshooting, change planning, configuration review, and network design.
+- Added source-attribution and privacy boundaries for OSINT work and change, validation, and rollback boundaries for network work.
+- Kept the editable OSINT starter and existing custom OSINT chefs usable alongside the new built-in chef.
+
 ## v2.8.0
 
 - Added a standalone macOS app build and installation script using a bundled copy of the site.

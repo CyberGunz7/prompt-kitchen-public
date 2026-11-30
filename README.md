@@ -1,4 +1,4 @@
-# Prompt Kitchen v2.8.0
+# Prompt Kitchen v2.9.0
 
 A local, static prompt builder. Choose a chef persona from the dropdown (click **Use this chef** when changing chefs), pick a restaurant and recipe (task type), and enter a goal. Optional fields add the context each task needs. Cook and copy the resulting Markdown prompt. Use **Create or manage chefs** to add a reusable persona.
 
@@ -40,6 +40,8 @@ The page makes no remote or model requests. Task ingredients remain in browser m
 - Red Teamer: Plan tests; Validate a lead; Draft a finding; Retest a fix
 - Bug Hunter: Explore an attack surface; Check a trust boundary; Reproduce a bug lead; Review an API
 - Senior Security Researcher: Analyze a vulnerability; Review a patch or advisory; Design a research experiment; Evaluate an exploit chain
+- OSINT Analyst: Research a subject; Verify a lead; Build a timeline; Map a public footprint
+- Network Engineer: Troubleshoot connectivity; Plan a network change; Review a configuration; Design a network
 - Splunk Analyst: Write a search; Tune a detection; Investigate an entity; Troubleshoot a search; Build a dashboard
 
 Only the task is required. The generated prompt includes populated fields and omits empty ones. Put must/must-not instructions and output requirements in **Constraints**; use **Additional context** for background or examples. The Splunk template defaults to classic SPL; choose SPL2 only when your environment supports it. The Red Teamer, Bug Hunter, and Senior Security Researcher templates direct offline analysis when exact targets or current authorization are missing or unclear.
@@ -52,7 +54,7 @@ Prompt Kitchen prepares text to copy. It cannot discover installed skills or plu
 
 ## Your own chefs
 
-Click **Create or manage chefs** to open the sidebar. Saved chefs appear in **Your chefs**, where you can edit or delete any one directly. Give a new chef a name and role instructions, then add up to eight task types. Each task type has its own name and optional description, cooking steps, and serving style. **Fill OSINT Analyst example** adds three editable task types: Research a subject, Verify a lead, and Build a timeline. After saving, the chef appears in the chef selector; its task types appear in the recipe menu. Use **Edit this chef** to edit the active custom chef. An OSINT Analyst chef saved in the previous version can use **Add OSINT task types** while editing to keep its existing recipe and add the missing ones. Task drafts stay separate from the saved chef and still clear on refresh.
+Click **Create or manage chefs** to open the sidebar. Saved chefs appear in **Your chefs**, where you can edit or delete any one directly. Give a new chef a name and role instructions, then add up to eight task types. Each task type has its own name and optional description, cooking steps, and serving style. **Fill editable OSINT example** adds three task types you can customize, separate from the built-in OSINT Analyst. After saving, the chef appears under **Your chefs** in the selector; its task types appear in the recipe menu. Use **Edit this chef** to edit the active custom chef. An OSINT Analyst chef saved in the previous version can use **Add OSINT task types** while editing to keep its existing recipe and add the missing ones. Task drafts stay separate from the saved chef and still clear on refresh.
 
 ## Restaurants
 

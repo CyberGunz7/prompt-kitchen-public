@@ -10,8 +10,8 @@
     />
     <title>Prompt Kitchen — Cook a better prompt</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="stylesheet" href="./styles.css?v=2.8.0" />
-    <script src="./app.js?v=2.8.0" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=2.9.0" />
+    <script src="./app.js?v=2.9.0" defer></script>
   </head>
   <body>
     <div class="page-shell">
@@ -64,6 +64,8 @@
                       <option value="redTeam">Red Teamer</option>
                       <option value="bugHunter">Bug Hunter</option>
                       <option value="seniorResearcher">Senior Security Researcher</option>
+                      <option value="osint">OSINT Analyst</option>
+                      <option value="networkEngineer">Network Engineer</option>
                       <option value="splunk">Splunk Analyst</option>
                     </select>
                   </div>
@@ -262,14 +264,14 @@
             <div id="saved-chefs-list" class="chef-saved-list"></div>
             <p id="saved-chefs-status" class="chef-saved-status" role="status" aria-live="polite"></p>
           </section>
-          <button id="chef-example" class="chef-example-button" type="button">Fill OSINT Analyst example</button>
+          <button id="chef-example" class="chef-example-button" type="button">Fill editable OSINT example</button>
 
           <form id="chef-form">
             <div class="field-group">
               <div class="label-row">
                 <label for="chef-name">Chef name <span class="required">Required</span></label>
               </div>
-              <input id="chef-name" name="chef-name" type="text" maxlength="60" required placeholder="For example: OSINT Analyst" />
+              <input id="chef-name" name="chef-name" type="text" maxlength="60" required placeholder="For example: My OSINT Analyst" />
               <p class="field-help">This name appears in the chef menu.</p>
             </div>
 
@@ -343,7 +345,7 @@
       </main>
 
       <footer class="site-footer">
-        <span>Prompt Kitchen <small>v2.8.0</small></span>
+        <span>Prompt Kitchen <small>v2.9.0</small></span>
         <span>Clear ingredients. Useful prompts.</span>
       </footer>
     </div>
