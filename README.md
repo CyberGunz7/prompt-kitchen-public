@@ -2,6 +2,16 @@
 
 A local, static prompt builder. Choose a chef persona from the dropdown (click **Use this chef** when changing chefs), pick a restaurant and recipe (task type), and enter a goal. Optional fields add the context each task needs. Cook and copy the resulting Markdown prompt. Use **Create or manage chefs** to add a reusable persona.
 
+## Screenshots
+
+Choose a chef and restaurant:
+
+![Prompt Kitchen showing the chef selector and restaurant section](assets/prompt-kitchen-overview.png)
+
+Review and copy a cooked prompt:
+
+![Prompt Kitchen showing a cooked software engineer prompt and copy button](assets/prompt-kitchen-cooked.png)
+
 ## Start
 
 1. **Terminal:** Clone this repository and enter it:
